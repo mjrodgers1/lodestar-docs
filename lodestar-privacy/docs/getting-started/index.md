@@ -75,6 +75,8 @@ CALL <app>.config.register_reference('PERSONAL_DATA_TABLES', 'ADD',
   SYSTEM$REFERENCE('TABLE', '<db>.<schema>.<table>', 'PERSISTENT', 'SELECT', 'UPDATE', 'DELETE'));
 ```
 
+Adding a table that is already added does nothing (the call returns `already added`; since 1.1.2).
+
 Then register each table on the Targets page, or:
 
 ```sql

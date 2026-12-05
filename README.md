@@ -157,7 +157,8 @@ CALL <app>.config.register_reference('IMPORT_VIEWS', 'ADD',
   SYSTEM$REFERENCE('VIEW', '<db>.<schema>.<view>', 'PERSISTENT', 'SELECT'));
 ```
 
-The role running `SYSTEM$REFERENCE` needs SELECT on the object. A source is removed with
+The role running `SYSTEM$REFERENCE` needs SELECT on the object. Adding an object that is already added does
+nothing (the call returns `already added`; since 1.2.1). A source is removed with
 **Remove this source** on the same page (or `register_reference('IMPORT_TABLES', 'REMOVE', '<alias>')`,
 the alias being listed by `CALL <app>.core.import_sources()`).
 
@@ -290,7 +291,8 @@ every recorded email. Revoking USAGE on the integration stops the emails at once
 
 Any **Check a column** (step-by-step in [Pattern 3](#pattern-3---check-data-quality)) can run on its own. After
 running a check, an Admin opens **Schedule this check** under the result and picks **Daily** or **Weekly** (and
-the day). From then on:
+the day). It schedules the check whose result is shown - the section names its table and column; if you have
+picked another column since, press **Check values** first (since 1.2.2). From then on:
 
 - Once a day, at the time set in **Audit & Settings -> Settings -> Scheduled checks** (default 06:00 UTC; any
   time zone), the app's task runs the checks that are due, on the app's warehouse.

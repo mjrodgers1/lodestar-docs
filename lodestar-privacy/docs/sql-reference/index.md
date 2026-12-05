@@ -36,7 +36,7 @@ trailing `actor` argument, used only by the consoles. Arguments with a default c
 | Procedure | Role | Returns (besides `ok`) |
 |---|---|---|
 | `submit_request(case_reference VARCHAR, identifiers VARIANT, received_on DATE DEFAULT NULL, legal_basis VARCHAR DEFAULT NULL, note VARCHAR DEFAULT NULL)` - identifiers `[{"kind", "value"}]`; received_on defaults to today | officer | `request_id`, `reference`, `due_on`, `preview` `[{target, source, rows}]`, `rows`, `repeat_of` (earlier references about the same person), `unmatched_kinds` |
-| `submit_requests(requests VARIANT)` - `[{"reference", "identifiers", "received_on", "legal_basis", "note"}]`, at most 500, all or nothing | officer | `batch_id`, `submitted`, `requests` `[{request_id, reference, due_on}]`, `repeat_of` |
+| `submit_requests(requests VARIANT)` - `[{"reference", "identifiers", "received_on", "legal_basis", "note"}]`, at most 500, all or nothing | officer | `batch_id`, `submitted`, `requests` `[{request_id, reference, due_on}]`, `repeat_of`, `unmatched_kinds` (kinds no table identifies people by; 1.1.3) |
 | `preview_request(request_id VARCHAR)` | officer | `preview`, `rows` |
 | `review_request(request_id VARCHAR, decision VARCHAR, review_comment VARCHAR DEFAULT NULL)` - `APPROVE` or `REJECT` (a comment is required to reject); not the submitter's own | officer | `status`, `task`. Refused if another officer decided first. |
 | `approve_scope(request_id VARCHAR, review_comment VARCHAR DEFAULT NULL)` - approves the request's tables that wait for approval again; not the submitter's own | officer | `approved_parts`, `statuses` |

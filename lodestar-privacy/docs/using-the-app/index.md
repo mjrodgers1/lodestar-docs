@@ -23,7 +23,9 @@ Three consoles, one per role (Snowsight -> Catalog -> Apps -> the app): **Lodest
 - **Requests** (Officer): *New request* - case reference (yours, never the person's name), received date,
   legal basis and the identifiers, one per line as `KIND: value`, e.g. `EMAIL: ann@example.com`.
   *Upload many* - a CSV or Excel file with the columns `reference, kind, value, received_on, legal_basis, note`,
-  one identifier per row; rows with the same reference are one request; all or nothing. *Open requests* - the
+  one identifier per row; rows with the same reference are one request; all or nothing. Before you submit, the
+  page warns about any kind no registered table identifies people by (such identifiers match nothing - often a
+  typo, e.g. `CUSTOMERID`); `submit_requests` returns them as `unmatched_kinds`. *Open requests* - the
   identifiers, the tables and their counts; count again, withdraw; Admins retry a partly failed request or
   close it as incomplete.
 - **Approvals** (Officer): requests waiting for a second officer, with the identifiers and the rows each table
@@ -33,7 +35,9 @@ Three consoles, one per role (Snowsight -> Catalog -> Apps -> the app): **Lodest
   as PDF, CSV or JSON; export all evidence.
 - **Legal holds**: active and released holds; Admins place one on a person (identified like a request), a
   table or everything, with a reason and reference, and release it with a note.
-- **Targets** (Admin): add tables, register or change how a person is found and erased in each, retire one.
+- **Targets** (Admin): add tables, register or change how a person is found and erased in each, retire one. A
+  table the app can no longer read (dropped, or its grant revoked) is listed last with an explanation; retire
+  its target, then **Remove** it from the app.
 - **Settings & audit** (Admin): self-approval, the default deadline and reminder days, the daily run and
   **Run erasures now**, email notifications, and the audit log.
 
