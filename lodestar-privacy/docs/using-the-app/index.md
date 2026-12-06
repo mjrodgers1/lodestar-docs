@@ -65,7 +65,10 @@ reason or reference.
 - **What an approval covers**: each table as it was defined when the request was approved (its revision). If
   an Admin later changes the table's source, identifying columns or action - or registers a new table - that
   part waits as *needs approval* until an officer approves the request's new scope; the time travel days,
-  table kind and description don't count as changes. A run erases each table only for parts approved at the
+  table kind and description don't count as changes. **An approval covers the tables as the officer saw
+  them** (since 1.1.5): both approval screens show each table's source, identifying columns and action
+  (`core.request_scope`) and send what they showed; if a table changed, was added or retired in between, the
+  approval is refused - refresh, check and approve again. A run erases each table only for parts approved at the
   table's definition it loaded, while that is still the definition: if a table is changed and approved again
   during a run, that run leaves it and the next run erases it as approved (since 1.1.4). A request still waiting
   for approval shows the table's new source and action, and its row count is cleared until counted again.
