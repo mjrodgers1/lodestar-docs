@@ -114,6 +114,60 @@ Optional database role in the SNOWFLAKE database:
    own (or shared) tables and views, or edit the grid in Code Values.
 6. **Use them from SQL**: each code set shows ready-made SQL under **Use in SQL**.
 
+### A first walkthrough: cost centres and their ERP mapping
+
+About 15 minutes, with synthetic data. **You need two Snowflake users**: approval is on by default and
+nobody approves their own change, so one person (the *steward*) proposes and another (the *admin*)
+approves. The admin is usually whoever installed the app.
+
+1. **Roles** (as the role that installed the app; `<app>` is its name, e.g. `LODESTAR`):
+
+   ```sql
+   GRANT APPLICATION ROLE <app>.admin   TO ROLE <admin_role>;    -- the approver
+   GRANT APPLICATION ROLE <app>.steward TO ROLE <steward_role>;  -- the person proposing changes
+   GRANT READ SESSION ON ACCOUNT TO APPLICATION <app>;          -- so the app knows who is who
+   ```
+
+2. **Set up (admin, Admin console).** *Code Sets*: create `COST_CENTRE` ("Cost centres for the general
+   ledger"). *Mappings*: create a mapping set `ERP_COST_CENTRE` from your ERP's cost-centre codes to
+   `COST_CENTRE`.
+3. **Load the codes (steward, Steward console).** *Bulk Import* -> **Paste or upload rows**, code set
+   `COST_CENTRE`, paste:
+
+   ```
+   CODE	DESCRIPTION
+   CC100	Finance
+   CC200	Operations
+   CC300	Sales
+   ```
+
+   Give a reason ("FY27 cost-centre structure") and import. Then in *Mappings*, map the ERP codes
+   `4100` -> `CC100`, `4200` -> `CC200` and `4300` -> `CC300`, and submit.
+4. **Approve (admin).** *My work* lists both submissions under **Awaiting my review**; open each, check
+   it and approve. The steward sees the decision in their *My work*.
+5. **A real change (steward, then admin).** A new team starts next month: in *Code Values*, add
+   `CC250 Customer Service` with the first of next month as the effective date, and map ERP `4250` ->
+   `CC250` with the same effective date. The admin approves both.
+6. **Use the result from SQL** (any role with `viewer`, which `steward` and `admin` include):
+
+   ```sql
+   -- today: CC250 is not there yet - it takes effect on its date
+   SELECT code, description FROM <app>.core.code_values_current WHERE code_set = 'COST_CENTRE' ORDER BY code;
+   -- as of next month: it is
+   SELECT code, description FROM TABLE(<app>.core.code_values_as_of('COST_CENTRE',
+     DATE_TRUNC('month', DATEADD('month', 1, CURRENT_DATE())))) ORDER BY code;
+   -- translate ERP codes in your own queries
+   SELECT m.source_code AS erp_code, m.target_code AS cost_centre
+   FROM <app>.core.mappings_current m WHERE m.mapping_set = 'ERP_COST_CENTRE';
+   -- who proposed and approved what, why, and when it took effect
+   SELECT code, version_no, description, valid_from, created_by, change_reason, request_id
+   FROM <app>.core.code_values_history WHERE code_set = 'COST_CENTRE' ORDER BY code, version_no;
+   ```
+
+Code sets, mappings and hierarchies are **effective-dated** like this. A **managed table** (your own
+table, such as a price list) is different: an approved change is written to the table when it is approved,
+with no effective date, and its history is in `core.managed_field_history` ([Managed tables](#managed-tables)).
+
 ## Post-install configuration
 
 Run these as the role that installed the app (replace `<app>` with your application name,

@@ -75,10 +75,11 @@ reason or reference.
   the customer id on their CRM row) to other tables, up to three tables away. A held part waits (ON_HOLD) and
   runs at the first run after its hold is released. Limits: a hold can only follow identifiers that appear on
   registered tables; an identifier several people share (a family phone number) holds all of them - the safe
-  side. If a table the app follows these links through can't be read (its access was removed, it was dropped
-  or changed), whether a hold covers the tables it leads to can't be known, so they are not erased: their parts
-  wait with an error naming the unreadable table, and run at the first run after it can be read again or is
-  removed from the app (since 1.1.4; before, they were erased as if no hold applied).
+  side. If following these links through a table fails (its access was removed, it was dropped or changed, or
+  the query failed), whether a hold covers that table and the tables it leads to can't be known, so none of
+  them is erased: their parts wait with an error naming the table, and run at the first run after the links can
+  be followed again or the table is removed from the app (since 1.1.4; the table itself since 1.1.5 - before,
+  it was erased if it could still be read).
 - **Status**: SUBMITTED -> APPROVED -> COMPLETED; or REJECTED / WITHDRAWN (before anything ran); ON_HOLD
   and PARTIAL while it can't finish; CLOSED_INCOMPLETE when an Admin closes it unfinished. A table's part is
   PENDING, RUNNING (being erased), HELD, NEEDS_REVIEW (table added or changed after the approval), DONE,
