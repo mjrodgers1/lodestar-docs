@@ -74,7 +74,16 @@ any change. A deleted row comes back whole: every column as it was when it was d
 Lodestar doesn't manage and the original created_* stamps (updated_* record who undid it and when). Rows
 deleted before Lodestar 1.2.0 come back with their key and editable columns only, and a table with columns
 of a type Lodestar can't write (e.g. BINARY, GEOGRAPHY) can't have a row restored - use Time Travel. Undoing
-an added row is refused if any of its columns changed since, not only the ones Lodestar manages. Reverting an insert or delete works even if Stewards may not add or delete rows.
+an added row is refused if any of its columns changed since, not only the ones Lodestar manages - when the
+undo is requested, again when it is approved, and in the delete itself, so a change made while the undo
+waits for approval (by ETL, say) also stops it (since 1.2.3; an undo requested on an earlier version is
+checked as before: the columns Lodestar manages). Reverting an insert or delete works even if Stewards may
+not add or delete rows.
+
+**Exact numbers in the grid.** The grid's number cells are numbers in your browser, which keep whole
+numbers below 9,007,199,254,740,992 and 15 significant digits exactly. A NUMBER column holding a longer value
+(a 38-digit key, a 20-digit amount) is shown as text, so every digit is kept, and a longer number typed into a
+number cell is refused rather than written - type it into a text column or load it with Import.
 
 **Security.** The app writes only approved changes, only to the registered key, editable and audit
 columns, and only to tables you added; it never reads or writes other tables. Anyone with the

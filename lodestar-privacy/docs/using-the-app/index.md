@@ -65,14 +65,20 @@ reason or reference.
 - **What an approval covers**: each table as it was defined when the request was approved (its revision). If
   an Admin later changes the table's source, identifying columns or action - or registers a new table - that
   part waits as *needs approval* until an officer approves the request's new scope; the time travel days,
-  table kind and description don't count as changes.
+  table kind and description don't count as changes. A run erases each table only for parts approved at the
+  table's definition it loaded, while that is still the definition: if a table is changed and approved again
+  during a run, that run leaves it and the next run erases it as approved (since 1.1.4). A request still waiting
+  for approval shows the table's new source and action, and its row count is cleared until counted again.
 - **Holds** are checked first, and again before each table: a hold placed during a run applies to every table
   not yet erased. A hold on a person stops any request whose rows carry one of the hold's identifiers - in any
   identifying column - and, before each run, the app follows the person's other identifiers on those rows (e.g.
   the customer id on their CRM row) to other tables, up to three tables away. A held part waits (ON_HOLD) and
   runs at the first run after its hold is released. Limits: a hold can only follow identifiers that appear on
   registered tables; an identifier several people share (a family phone number) holds all of them - the safe
-  side.
+  side. If a table the app follows these links through can't be read (its access was removed, it was dropped
+  or changed), whether a hold covers the tables it leads to can't be known, so they are not erased: their parts
+  wait with an error naming the unreadable table, and run at the first run after it can be read again or is
+  removed from the app (since 1.1.4; before, they were erased as if no hold applied).
 - **Status**: SUBMITTED -> APPROVED -> COMPLETED; or REJECTED / WITHDRAWN (before anything ran); ON_HOLD
   and PARTIAL while it can't finish; CLOSED_INCOMPLETE when an Admin closes it unfinished. A table's part is
   PENDING, RUNNING (being erased), HELD, NEEDS_REVIEW (table added or changed after the approval), DONE,
@@ -114,6 +120,8 @@ an app's own statements, so no identifier shows there either.
 
 - Up to 200 active targets, 10 identifying columns per target and 20 identifiers per request.
 - Up to 500 requests per upload; each run erases up to 200 requests per table (the rest run the next night).
+  Requests not known to be held go first, then held ones are checked again with the places left, so held
+  requests can't hold up others (since 1.1.4).
 - Matching normalises your columns (lower case, digits only, trimmed), so every count and every run reads the
   whole target table - Snowflake can't skip parts of it. A run reads each table once for all the requests
   waiting (plus, while a legal hold on a person is active, a few more reads per table to follow the person's

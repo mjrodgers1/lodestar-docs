@@ -18,8 +18,11 @@ faults. Since 1.1.0 they carry only fixed messages, counts, the app's own ids, t
 of an error and Snowflake's numeric error code (e.g. `submit_request failed: ProgrammingError 002003
 (02000)`) - never an error's text, which can quote a value, and never a table name, case reference,
 identifier, value from your tables, email or user name. Snowflake adds your organisation and account names
-and the app version. The full error is shown to the person who made the call and kept in the app's tables in
-your account (a failed table's error on its part and attempt). **Usage logs** (timings and counts per call)
+and the app version. The full error is shown to the person who made the call. What the app keeps in its own
+tables - a failed table's error on its part, its attempt and the run, all of which viewers and the evidence
+reports can read - is the app's own message (naming tables and counts) or, for an error from Snowflake, its
+type, code and query id, never its text, which can quote a value from the table (since 1.1.4): an Admin finds
+the full message in Snowflake's query history by the query id. **Usage logs** (timings and counts per call)
 are shared only if you turn them on. Our privacy notice is at https://www.lodestardataservices.com/privacy/.
 
 ## Trial and plan {#trial-and-plan}

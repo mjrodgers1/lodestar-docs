@@ -21,7 +21,7 @@ permalink: /lodestar-privacy/
     <div class="mock" aria-hidden="true">
       <div class="mock-bar"><span></span><span></span><span></span><b>Evidence: DSR-2026-041</b></div>
       <table>
-        <thead><tr><th>Table</th><th>Action</th><th>Rows</th><th>Unrecoverable after</th></tr></thead>
+        <thead><tr><th>Table</th><th>Action</th><th>Rows</th><th>Fail-safe ends</th></tr></thead>
         <tbody>
           <tr><td>CRM.CUSTOMERS</td><td>Delete</td><td>2</td><td>2026-12-09</td></tr>
           <tr><td>ERP.ORDERS</td><td>Anonymise</td><td>14</td><td>2026-12-09</td></tr>
@@ -64,8 +64,9 @@ permalink: /lodestar-privacy/
       </div>
       <div class="card">
         <h3>Evidence for auditors</h3>
-        <p>Per request and table: rows, the Snowflake query id, the approver, the holds, and the Time Travel and
-          Fail-safe dates after which nobody can recover the data. PDF, CSV, JSON or SQL.</p>
+        <p>Per request and table: rows, the Snowflake query id, the approver, the holds, and the dates the table's
+          Time Travel and Fail-safe end - after which Snowflake can no longer bring those rows back. PDF, CSV, JSON or
+          SQL.</p>
       </div>
       <div class="card">
         <h3>Personal data minimised</h3>
@@ -83,7 +84,8 @@ permalink: /lodestar-privacy/
       <p class="section-lead">Try every feature free for 30 days. When you buy, the same install carries on with all
         your evidence.</p>
       <ul class="ticks">
-        <li>Unlimited requests, tables and users</li>
+        <li>Unlimited requests and users</li>
+        <li>Up to 200 tables, with no per-table fee</li>
         <li>Approval, legal holds and evidence reports included</li>
         <li>No implementation fee</li>
         <li>Low running cost: one X-Small warehouse, a nightly run only while requests are open</li>
@@ -111,7 +113,8 @@ permalink: /lodestar-privacy/
     <details>
       <summary>Can erased data still be recovered?</summary>
       <p>For a while, by Snowflake's design: Time Travel keeps changed rows for the table's retention period, then
-        Fail-safe for 7 more days (permanent tables). The evidence gives both dates for every table. See
+        Fail-safe for 7 more days (permanent tables). The evidence gives both dates for every table. Copies outside
+        the table - clones, shares, files in stages, backups and exports - are not covered by those dates. See
         <a href="{{ '/lodestar-privacy/docs/using-the-app/#evidence' | relative_url }}">Evidence</a>.</p>
     </details>
     <details>

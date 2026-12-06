@@ -38,7 +38,9 @@ and the AI features run on Snowflake Cortex (see [What leaves your account](/doc
   columns in the editor and are validated on submit and on approval. Code sets without definitions
   accept free-form JSON attributes. Numbers are kept exactly: whole numbers of up to 38 digits, numbers with
   decimals of up to 15 significant digits, at most the attribute's decimal places if an Admin sets them -
-  anything else is refused, never rounded.
+  anything else is refused, never rounded. A grid number cell can only hold whole numbers below
+  9,007,199,254,740,992 and 15 significant digits exactly, so a column holding longer values is shown as text,
+  and a longer number typed into a number cell is refused - load it with Import, where it is kept exactly.
 - **Effective dating**: every change has an effective date; full version history is kept and any
   point in time can be queried. Same-day edits correct the current version instead of versioning it.
 - **Mappings**: crosswalks from source-system codes to a governed code set, validated against the target.
